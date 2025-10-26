@@ -5,7 +5,7 @@ I never recommend manually modifying any system database because if a mistake is
 
 Requires SIP and AMFI to be disabled.
 
-Currently can only add, reset one or all (not recommended) services at a time. Using `reset All` is fine.
+Fixed adding, resetting multiple services at a time. (Command Click to select multiple services) Currently script runs separate commands for each service.
 
 ```
 tccplus [add/reset] SERVICE [BUNDLE_ID]
@@ -50,18 +50,7 @@ Services:
  - Willow
  ```
 Usage Example:
-Get application bundle ID:
-
-`grep 'BundleIdent' -A 1 /Applications/<APPLICATION NAME>/Contents/Info.plist`
-
-Pass result to `tccplus`
-```bash
-user@iMac ~ % grep 'BundleIdent' -A 1 /Applications/Discord.app/Contents/Info.plist
-    <key>CFBundleIdentifier</key>
-    <string>com.hnc.Discord</string>
-user@iMacc ~ % grep 'BundleIdent' -A 1 /Applications/zoom.us.app/Contents/Info.plist
-    <key>CFBundleIdentifier</key>
-    <string>us.zoom.xos</string>
-user@iMac ~ % ./tccplus add Microphone com.hnc.Discord
-Successfully added Microphone approval status for com.hnc.Discord
-```
+Select Application.
+Select services.
+Select whether to add, reset service(s).
+PROFIT!
