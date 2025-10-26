@@ -5,7 +5,7 @@ I never recommend manually modifying any system database because if a mistake is
 
 Requires SIP and AMFI to be disabled.
 
-Currently can only add one or all (not recommended) services at a time. Using `reset All` is fine.
+Currently can only add, reset one or all (not recommended) services at a time. Using `reset All` is fine.
 
 ```
 tccplus [add/reset] SERVICE [BUNDLE_ID]
