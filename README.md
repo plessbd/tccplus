@@ -50,6 +50,7 @@ Services:
  - Willow
  ```
 Usage Example:
+Run AppleScript.
 Select Application.
 Select services.
 Select whether to add, reset service(s).
