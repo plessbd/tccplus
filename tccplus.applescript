@@ -1,6 +1,8 @@
 # Applescript Initially created by Will http://junebeetle.github.io/
 # Modified by Ben https://github.com/plessbd/
+# Further modified to support 'reset' functionality for tccplus by FreQRiDeR/
 # Uses tccplus https://github.com/jslegendre/tccplus/
+
 to getHomePath()
 	do shell script "echo ~"
 end getHomePath
@@ -41,11 +43,15 @@ repeat with outputLine in paragraphs of result
 	end if
 end repeat
 
-choose file of type "app" with prompt "Choose an application to add privileges." default location strAppPath
+choose file of type "app" with prompt "Choose an application to modify privileges." default location strAppPath
 set appPath to POSIX path of result
 
-choose from list serviceNames with prompt "Choose privileges to add." with multiple selections allowed
+choose from list serviceNames with prompt "Choose services to modify." with multiple selections allowed
 set services to result
+
+display dialog "Do you want to ADD or RESET the selected services?" buttons {"Cancel", "Reset", "Add"} default button 3 cancel button 1
+set actionChoice to button returned of result
+set actionChoice to (do shell script "echo " & quoted form of actionChoice & " | tr '[:upper:]' '[:lower:]'")
 
 do shell script "defaults read " & quoted form of (appPath & "/Contents/Info.plist") & " CFBundleIdentifier"
 set appID to result
@@ -53,10 +59,9 @@ set appID to result
 set command to ""
 
 repeat with service in services
-	set command to command & quoted form of toolPath & " add " & service & " " & appID & ";"
+	set command to command & quoted form of toolPath & " " & actionChoice & " " & service & " " & appID & ";"
 end repeat
 
-# set command to quoted form of toolPath & " add " & service & " " & appID
 display dialog "The following commands will be run. Is that okay?" buttons {"Cancel", "Run"} default answer command cancel button 1 default button 2
 
 tell application "Terminal"
